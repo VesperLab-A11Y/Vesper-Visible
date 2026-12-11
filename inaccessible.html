@@ -9,6 +9,8 @@
 <title>Loremcorp — Inaccessible version</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="demo-band.css">
+<script src="demo-band.js" defer></script>
 <style>
   /* SPOT THE DIFFERENCE 6/7 — Focus is invisible.
      This rule strips the outline this page would otherwise inherit from
@@ -29,12 +31,21 @@
 </head>
 <body>
 
-<div class="explainer">
-  <div class="wrap">
-    <span data-i18n-html="explainerText"><strong>🦇 Vesper Visible</strong>: this is the inaccessible version of the same page. View source to see why each part fails, and what to do instead.</span>
-    <a href="accessible.html" data-i18n="explainerLink">Compare with the accessible version →</a>
+<!-- Bande Vesper commune aux deux versions : ni la barre du site, ni thème, ni pastille de langue ici.
+     Elle est identique sur les deux pages (même repère « region »), pour que la seule différence entre
+     elles vienne des barrières voulues. Texte rempli par demo-band.js, avec l'attribut lang de la bande. -->
+<section class="vb" id="vb" aria-label="About this demo">
+  <div class="vb__inner">
+    <div class="vb__row">
+      <div class="vb__main">
+        <p class="vb__title"><strong>Vesper Visible</strong> <span class="vb__ver" data-vb="verBad"></span></p>
+        <p class="vb__text" data-vb="tipBad"></p>
+        <p class="vb__text" data-vb="note"></p>
+      </div>
+      <p class="vb__links"><a href="index.html" data-vb="back"></a><a href="accessible.html" data-vb="compare"></a></p>
+    </div>
   </div>
-</div>
+</section>
 
 <!-- ⚠ No skip link. On a real page with a nav this long, a keyboard user has
      to tab through every link, every time, before reaching the main content.
@@ -52,22 +63,18 @@
     <span class="brand" onclick="location.href='index.html'" style="cursor:pointer">Loremcorp</span>
     <ul class="nav-list">
       <li><a href="#services">Services</a></li>
-      <!-- ⚠ Three "Learn more" links with identical text pointing to three
-           different destinations. Out of context (a screen reader's "list of
-           links" view, for instance) they're indistinguishable. Fix: give
-           each link an accessible name that includes what it leads to. -->
-      <li><a href="#services">Learn more</a></li>
       <li><a href="#faq">FAQ</a></li>
       <li><a href="#contact">Contact</a></li>
+      <li><a href="#plans">Plans</a></li>
       <!-- ⚠ Spot the difference 7/7: this submenu only opens on :hover (see
            the <style> block above). Tab to "Resources" and press nothing —
            there is nothing you can press. The links inside are unreachable
            by keyboard, even though they're perfectly visible to a mouse. -->
       <li class="nav-dropdown">
-        <a href="#">Resources</a>
+        <a href="#resources">Resources</a>
         <div class="nav-submenu">
-          <a href="#">Guides</a>
-          <a href="#">Case studies</a>
+          <a href="#guides">Guides</a>
+          <a href="#news">News</a>
         </div>
       </li>
     </ul>
@@ -86,7 +93,7 @@
          accessible name from a widget's perspective, not in the tab order,
          and Enter/Space do nothing. A mouse is required. Fix: a real
          <button> or <a>, which get all of this for free. -->
-    <div class="btn" onclick="alert('Lorem ipsum!')" style="margin-top:10px">Get Started</div>
+    <div class="btn" onclick="alert('Lorem ipsum!')" style="margin-top:10px">Start <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
   </section>
 
   <!-- ⚠ Spot the difference 3/7: this text rotates on its own, forever,
@@ -94,9 +101,9 @@
        way axe-core checks for — it only shows up if you watch the page for
        a few seconds instead of reading the source. -->
   <div class="ticker">
-    <span class="ticker-item is-active">Featured in Loremcorp Weekly</span>
-    <span class="ticker-item">1,200+ businesses onboarded</span>
-    <span class="ticker-item">Rated 4.8 by our (fictional) clients</span>
+    <span class="ticker-item is-active">Loremcorp Weekly</span>
+    <span class="ticker-item">1,200+ clients</span>
+    <span class="ticker-item">★ 4.8 / 5</span>
   </div>
   <script>
     (function () {
@@ -110,6 +117,27 @@
     })();
   </script>
 
+  <!-- ⚠ Spot the difference 4/7: this badge is a meaningful image (it's
+       standing in for a real certification seal) set as a CSS background,
+       not an <img>. There is no element here an alt attribute could even
+       attach to — turning off images in the browser makes it vanish
+       without a trace, for sighted and screen-reader users alike. -->
+  <div class="cert-row">
+    <div class="cert-badge-bg"></div>
+    <span>Lorem Partner <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg> 2019</span>
+  </div>
+
+  <section class="testimonial">
+    <blockquote>
+      <!-- ⚠ ~2.3:1 contrast ratio for normal-size text (needs 4.5:1). Reads
+           fine to most sighted users on a bright screen, fails for a lot of
+           people in bright sunlight, with low vision, or on a dim laptop
+           panel. Fix: a lighter, higher-contrast color for this text size. -->
+      <p class="contrast-fail">"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed ut perspiciatis unde omnis iste natus error."</p>
+      <cite>— A. Client</cite>
+    </blockquote>
+  </section>
+
   <!-- ⚠ Heading level skips straight from nothing to <h3>, with no <h2> in
        between. The outline no longer describes a real hierarchy. Fix: a
        proper h1 → h2 → h3 chain, one level at a time. -->
@@ -121,6 +149,11 @@
       <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='200'%3E%3Crect width='320' height='200' fill='%235A7D46'/%3E%3C/svg%3E" alt="decorative flourish graphic">
       <h3>Consulting</h3>
       <p>Lorem ipsum dolor sit amet consectetur.</p>
+      <!-- ⚠ Three "Info" links with identical text pointing to three different
+           destinations (Contact, Plans, FAQ). Out of context (a screen reader's
+           "list of links" view, for instance) they're indistinguishable. Fix:
+           give each link an accessible name that includes what it leads to. -->
+      <a class="card-link" href="#contact">Info</a>
     </div>
     <div class="card">
       <!-- ⚠ This icon-style image is meaningful (it's the only visual cue
@@ -130,6 +163,7 @@
       <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='200'%3E%3Crect width='320' height='200' fill='%23A6CA93'/%3E%3C/svg%3E">
       <h3>Design</h3>
       <p>Sed do eiusmod tempor incididunt ut labore.</p>
+      <a class="card-link" href="#plans">Info</a>
     </div>
     <!-- ⚠ Spot the difference 1/7: this card is last here in the markup —
          a screen reader reaches "Support" last — but the <style> block in
@@ -141,52 +175,32 @@
            the accessibility equivalent of no alt text at all. -->
       <h3>Support</h3>
       <p>Ut enim ad minim veniam quis nostrud.</p>
+      <a class="card-link" href="#faq">Info</a>
     </div>
-  </section>
-
-  <!-- ⚠ Spot the difference 4/7: this badge is a meaningful image (it's
-       standing in for a real certification seal) set as a CSS background,
-       not an <img>. There is no element here an alt attribute could even
-       attach to — turning off images in the browser makes it vanish
-       without a trace, for sighted and screen-reader users alike. -->
-  <div class="cert-row">
-    <div class="cert-badge-bg"></div>
-    <span>Certified Loremcorp Partner since 2019</span>
-  </div>
-
-  <section class="testimonial">
-    <blockquote>
-      <!-- ⚠ ~2.3:1 contrast ratio for normal-size text (needs 4.5:1). Reads
-           fine to most sighted users on a bright screen, fails for a lot of
-           people in bright sunlight, with low vision, or on a dim laptop
-           panel. Fix: a lighter, higher-contrast color for this text size. -->
-      <p class="contrast-fail">"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed ut perspiciatis unde omnis iste natus error."</p>
-      <cite>— A. Client, Loremcorp customer</cite>
-    </blockquote>
   </section>
 
   <!-- ⚠ Accordion built from <div>s with onclick: not a real disclosure
        widget. No aria-expanded to announce open/closed state, and the
        header isn't focusable, so a keyboard user can't operate it at all.
        Fix: <details><summary>, which gets all of this natively. -->
-  <section class="faq">
-    <h2>Frequently asked questions</h2>
+  <section class="faq" id="faq">
+    <h2>FAQ</h2>
     <div class="faq-item">
       <div class="faux-summary" onclick="this.nextElementSibling.style.display = this.nextElementSibling.style.display === 'block' ? 'none' : 'block'">
-        What is Lorem Ipsum? <span aria-hidden="true">+</span>
+        Lorem ipsum? <span aria-hidden="true">+</span>
       </div>
       <div class="faq-body" style="display:none">Lorem Ipsum is simply dummy text of the printing and typesetting industry.</div>
     </div>
     <div class="faq-item">
       <div class="faux-summary" onclick="this.nextElementSibling.style.display = this.nextElementSibling.style.display === 'block' ? 'none' : 'block'">
-        Why do we use it? <span aria-hidden="true">+</span>
+        Ipsum lorem ? <span aria-hidden="true">+</span>
       </div>
-      <div class="faq-body" style="display:none">Because it has a more-or-less normal distribution of letters, as opposed to "Content here" text.</div>
+      <div class="faq-body" style="display:none">Contrary to "Content here", lorem ipsum has a more natural distribution of letters.</div>
     </div>
   </section>
 
   <section class="contact" id="contact">
-    <h2>Contact us</h2>
+    <h2>Contact</h2>
     <p class="intro">Lorem ipsum dolor sit amet consectetur adipiscing elit.</p>
     <form onsubmit="alert('Sent!'); return false;">
       <div class="field">
@@ -194,35 +208,35 @@
              someone starts typing, and it was never programmatically
              associated with the field to begin with. Fix: a real <label
              for="name">. -->
-        <input type="text" id="name" placeholder="Your name">
+        <input type="text" id="name" placeholder="Name">
       </div>
       <div class="field">
         <!-- ⚠ A <label> exists, but has no `for` attribute matching the
              input's id, so clicking it does nothing and a screen reader
              won't announce it as this field's name. They just happen to
              sit next to each other visually. -->
-        <label>Email <span class="required-mark">*</span></label>
+        <label><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg> Email <span class="required-mark">*</span></label>
         <input type="email" id="email" required>
       </div>
       <!-- ⚠ Spot the difference 2/7: red is the only signal that this field
            is required — no asterisk, no "(required)" text, nothing an
            assistive technology or a color-blind user can pick up on. -->
       <div class="field">
-        <label for="phone">Phone</label>
+        <label for="phone"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg> Tel</label>
         <input type="tel" id="phone" required style="border-color:#c0392b">
       </div>
       <div class="field">
-        <label for="message">Message</label>
+        <label for="message"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Message</label>
         <textarea id="message" rows="4"></textarea>
       </div>
       <!-- ⚠ Same issue as the hero CTA: a styled <div>, not a <button
            type="submit">. The form can't even be submitted with the
            keyboard's Enter key from within the fields. -->
-      <div class="btn" onclick="document.querySelector('form').requestSubmit ? document.querySelector('form').requestSubmit() : alert('Sent!')">Send message</div>
+      <div class="btn" onclick="document.querySelector('form').requestSubmit ? document.querySelector('form').requestSubmit() : alert('Sent!')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg> Go</div>
     </form>
   </section>
 
-  <section style="padding-bottom:50px">
+  <section id="plans" style="padding-bottom:50px">
     <h2>Plans</h2>
     <!-- ⚠ Fixed 720px-wide table with no responsive handling. Below that
          width the page gains horizontal scroll — try this at 320px with the
@@ -231,11 +245,19 @@
     <div class="plans-fixed">
       <table>
         <tr><th>Plan</th><th>Price</th><th>Includes</th></tr>
-        <tr><td>Basic</td><td>$0</td><td>Lorem ipsum dolor sit amet</td></tr>
+        <tr><td>Simple</td><td>$0</td><td>Lorem ipsum dolor sit amet</td></tr>
         <tr><td>Pro</td><td>$19</td><td>Consectetur adipiscing elit sed</td></tr>
-        <tr><td>Team</td><td>$49</td><td>Do eiusmod tempor incididunt ut</td></tr>
+        <tr><td>Business</td><td>$49</td><td>Do eiusmod tempor incididunt ut</td></tr>
       </table>
     </div>
+  </section>
+
+  <section id="resources" style="padding-bottom:50px">
+    <h2>Resources</h2>
+    <h3 id="guides">Guides</h3>
+    <p style="color:var(--text-muted)">Lorem ipsum dolor sit amet consectetur.</p>
+    <h3 id="news">News</h3>
+    <p style="color:var(--text-muted)">Sed do eiusmod tempor incididunt ut labore.</p>
   </section>
 
 </div>
@@ -243,8 +265,8 @@
 <footer class="site-footer">
   <div class="wrap">
     <ul class="footer-links">
-      <li><a href="#services">Learn more</a></li>
-      <li><a href="#faq">Learn more</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#faq">FAQ</a></li>
     </ul>
     <div style="display:flex;gap:8px">
       <!-- ⚠ Spot the difference 5/7: this button prints the page — that's
@@ -268,38 +290,6 @@
      Fix: remove it, or use tabindex="0" if it truly needs to be focusable. -->
 <span tabindex="1" style="position:absolute;left:-9999px">Hidden focus trap</span>
 
-<script>
-(function () {
-  'use strict';
-  // Traduit uniquement l'encart d'en-tête : le reste de la page (Loremcorp,
-  // les 16 défauts) reste en anglais, c'est le contenu de démonstration.
-  // Langue reprise de la préférence choisie sur index.html (même clé
-  // localStorage), avec ?lang= en priorité pour un lien direct.
-  var dict = {
-    en: {
-      explainerText: '<strong>🦇 Vesper Visible</strong>: this is the inaccessible version of the same page. View source to see why each part fails, and what to do instead.',
-      explainerLink: 'Compare with the accessible version →'
-    },
-    fr: {
-      explainerText: '<strong>🦇 Vesper Visible</strong> : voici la version inaccessible de la même page. Affiche le code source pour voir pourquoi chaque partie échoue, et ce qu\'il faut faire à la place.',
-      explainerLink: 'Comparer avec la version accessible →'
-    }
-  };
-  var urlMatch = /[?&]lang=(fr|en)\b/.exec(location.search);
-  var lang = (urlMatch && urlMatch[1]) ||
-    (function () { try { return localStorage.getItem('vesperlab-visible:lang'); } catch (e) { return null; } })() ||
-    ((navigator.language || '').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en');
-  var d = dict[lang] || dict.en;
-  document.querySelectorAll('[data-i18n-html]').forEach(function (el) {
-    var v = d[el.getAttribute('data-i18n-html')];
-    if (v != null) el.innerHTML = v;
-  });
-  document.querySelectorAll('[data-i18n]').forEach(function (el) {
-    var v = d[el.getAttribute('data-i18n')];
-    if (v != null) el.textContent = v;
-  });
-})();
-</script>
 
 </body>
 </html>
