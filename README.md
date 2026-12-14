@@ -18,6 +18,10 @@ breaks down the difference between a rule tied to a success criterion and a
 best-practice heuristic, so a scan result reads as a starting point rather
 than a verdict.
 
+The landing page is bilingual (English and French, switch in the header or
+`?lang=` in the address). A band at the top of both demo pages follows the chosen
+language. The fake Loremcorp site stays in English: it is demo content.
+
 No dependencies, no build step, no account, no third-party requests, no data
 leaving the browser. Self-hosted fonts, same as Vesper Library and Vesper
 Compass.
@@ -34,6 +38,10 @@ Published on VesperLab's site: <https://visible.vesperlab.dev/>
 | `inaccessible.html` | The demo page carrying all 16 issues, each explained in a code comment |
 | `accessible.html` | The same page corrected point by point, plus the axe-core explainer |
 | `style.css` | Shared styles, Vesper Lab V2 design tokens, self-hosted `@font-face` rules |
+| `home.css`, `home.js` | Landing page styles and script (language, game, help button) |
+| `demo-band.css`, `demo-band.js` | The band shared by both demo pages, in the chosen language |
+| `assets/vesper-nav/` | Shared header (navigation, language, theme), generated, not edited here |
+| `assets/tokens.css` | Design tokens, light and dark themes |
 | `assets/fonts/` | Noto Serif / Sans as self-hosted `.woff2` |
 | `scripts/fetch-fonts.mjs` | Re-downloads the font files from Fontsource if they're ever missing |
 
@@ -64,6 +72,11 @@ les trouver. Chacun porte un commentaire dans le code expliquant le problème
 et comment le repérer, avec le commentaire équivalent expliquant le correctif
 dans la version accessible.
 
+La page d'accueil est bilingue (français et anglais, bascule dans l'en-tête ou
+`?lang=` dans l'adresse). Une bande en haut des deux pages de démonstration suit
+la langue choisie. Le faux site Loremcorp reste en anglais : c'est le contenu
+de la démo.
+
 La version accessible porte aussi un vrai exemple, vérifiable, d'un
 signalement axe-core qui n'est pas un échec de conformité WCAG : un encart
 explique la différence entre une règle liée à un critère de succès et une
@@ -86,6 +99,10 @@ Publié sur le site de VesperLab : <https://visible.vesperlab.dev/>
 | `inaccessible.html` | La page de démo qui porte les 16 défauts, chacun expliqué dans un commentaire |
 | `accessible.html` | La même page corrigée point par point, plus l'encart axe-core |
 | `style.css` | Styles partagés, jetons V2 de Vesper Lab, règles `@font-face` auto-hébergées |
+| `home.css`, `home.js` | Styles et script de l'accueil (langue, jeu, bouton d'aide) |
+| `demo-band.css`, `demo-band.js` | La bande commune aux deux pages de démonstration, dans la langue choisie |
+| `assets/vesper-nav/` | En-tête partagé (navigation, langue, thème), généré, non modifié ici |
+| `assets/tokens.css` | Jetons de design, thèmes clair et sombre |
 | `assets/fonts/` | Noto Serif / Sans en `.woff2` auto-hébergées |
 | `scripts/fetch-fonts.mjs` | Retélécharge les polices depuis Fontsource si elles venaient à manquer |
 
