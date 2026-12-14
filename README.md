@@ -20,7 +20,7 @@ than a verdict.
 
 The landing page is bilingual (English and French, switch in the header or
 `?lang=` in the address). A band at the top of both demo pages follows the chosen
-language. The fake Loremcorp site stays in English: it is demo content.
+language. The fake Loremcorp site mixes Lorem Ipsum, simple English and familiar UI patterns (menus, forms, tables). You can follow it without reading English well: the issues to spot are in the markup and behavior, not in the wording.
 
 No dependencies, no build step, no account, no third-party requests, no data
 leaving the browser. Self-hosted fonts, same as Vesper Library and Vesper
@@ -49,7 +49,7 @@ Published on VesperLab's site: <https://visible.vesperlab.dev/>
 
 Best used alongside [Vesper Toolkit](https://toolkit.vesperlab.dev/): tab
 through both pages with a keyboard, listen to both with a screen reader, then
-run a Toolkit bookmarklet or a full axe-core scan on each and compare.
+run a Toolkit bookmarklet (or more) or a full axe-core scan on each and compare.
 
 ### Contact
 
@@ -74,8 +74,7 @@ dans la version accessible.
 
 La page d'accueil est bilingue (français et anglais, bascule dans l'en-tête ou
 `?lang=` dans l'adresse). Une bande en haut des deux pages de démonstration suit
-la langue choisie. Le faux site Loremcorp reste en anglais : c'est le contenu
-de la démo.
+la langue choisie. Le faux site Loremcorp mélange du Lorem Ipsum, un anglais simple et des composants UI connus (menus, formulaires, tableaux). Pas besoin de bien comprendre l'anglais : les défauts à repérer sont dans le balisage et le comportement, pas dans le texte.
 
 La version accessible porte aussi un vrai exemple, vérifiable, d'un
 signalement axe-core qui n'est pas un échec de conformité WCAG : un encart
@@ -108,14 +107,14 @@ Publié sur le site de VesperLab : <https://visible.vesperlab.dev/>
 
 ### Comment s'en servir
 
-Idéalement avec [Vesper Toolkit](https://toolkit.vesperlab.dev/) : navigue les
-deux pages au clavier, écoute les deux au lecteur d'écran, puis lance un
-bookmarklet du Toolkit ou un scan axe-core complet sur chacune et compare.
+Idéalement avec [Vesper Toolkit](https://toolkit.vesperlab.dev/) : naviguer les
+deux pages au clavier, écouter les deux au lecteur d'écran, puis lancer un
+bookmarklet du Toolkit (ou plusieurs !) ou un scan axe-core complet sur chacune et compare.
 
 ### Contact
 
 Une barrière d'accessibilité, un bug ou une erreur de traduction ? Ouvre une
 issue ou écris à contact@vesperlab.dev.
 
-Si mon travail t'est utile, tu peux
+Si mon travail vous est utile, vous pouvez
 [financer mon apport en caféine](https://buymeacoffee.com/vesperlab).
